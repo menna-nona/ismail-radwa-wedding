@@ -753,7 +753,7 @@
   <script>
     // ضعي رابط Web App الخاص بـ Google Apps Script هنا بعد نشره
     // مثال: const GOOGLE_SHEETS_WEBAPP_URL = 'https://script.google.com/macros/s/XXXX/exec';
-    const GOOGLE_SHEETS_WEBAPP_URL = '';
+    const GOOGLE_SHEETS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbx6hHUntxw9oOxRgPBgA5vTGB9E-3w0sBfkJ1uHmTwA3j7PENvc08lXJe2EJb7W2w7c/exec';
 
     const envelopeBox = document.getElementById('envelope-box');
     const envelopeScreen = document.getElementById('envelope-screen');
@@ -951,13 +951,16 @@
     async function sendToGoogleSheet(payload) {
       if (!GOOGLE_SHEETS_WEBAPP_URL) return false;
       await fetch(GOOGLE_SHEETS_WEBAPP_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      return true;
-    }
+  method: 'POST',
+  mode: 'no-cors',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    name,
+    attendance,
+    wish,
+    submittedAt: new Date().toLocaleString('ar-EG')
+  })
+});
 
     rsvpForm.addEventListener('submit', async (e) => {
       e.preventDefault();
