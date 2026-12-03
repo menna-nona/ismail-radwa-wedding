@@ -951,16 +951,13 @@
     async function sendToGoogleSheet(payload) {
       if (!GOOGLE_SHEETS_WEBAPP_URL) return false;
       await fetch(GOOGLE_SHEETS_WEBAPP_URL, {
-  method: 'POST',
-  mode: 'no-cors',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({
-    name,
-    attendance,
-    wish,
-    submittedAt: new Date().toLocaleString('ar-EG')
-  })
-});
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      return true;
+    }
 
     rsvpForm.addEventListener('submit', async (e) => {
       e.preventDefault();
